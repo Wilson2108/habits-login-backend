@@ -16,8 +16,8 @@ def register(user: UserRegister):
     hashed_password = hash_password(user.password)
 
     users_collection.insert_one({
-        "first_name": user.first_name,
-        "last_name": user.last_name,
+        "firstName": user.firstName,
+        "lastName": user.lastName,
         "email": user.email,
         "password": hashed_password,
         "provider": "local"
