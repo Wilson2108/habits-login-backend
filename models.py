@@ -1,8 +1,8 @@
-from pydantic import BaseModel, EmailStr
+from pydantic import AliasChoices, BaseModel, EmailStr, Field
 
 class UserRegister(BaseModel):
-    first_name: str
-    last_name: str
+    firstName: str = Field(validation_alias=AliasChoices("firstName", "first_name"))
+    lastName: str = Field(validation_alias=AliasChoices("lastName", "last_name"))
     email: EmailStr
     password: str
 
